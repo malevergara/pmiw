@@ -1,3 +1,10 @@
+let ganon;
+let patadaganon;
+let vidaGanon;
+let corazonganon1;
+let corazonganon2;
+let corazonganon3;
+
 class Ganon {
   constructor() {
     this.posX = 550;

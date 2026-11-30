@@ -1,3 +1,10 @@
+let link;
+let patadalink;
+let vidaLink;
+let corazonlink1;
+let corazonlink2;
+let corazonlink3;
+
 class Link {
   constructor() {
     this.posX = 100;

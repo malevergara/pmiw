@@ -1,16 +1,21 @@
+let fondo;
+let jugadorLink;
+let jugadorGanon;
+
 class Juego {
   constructor() {
     this.pantalla = new Pantalla();
     this.estadoAnterior = "inicio";
+
+    this.corazonesLink = [corazonlink1, corazonlink2, corazonlink3];
+    this.corazonesGanon = [corazonganon1, corazonganon2, corazonganon3];
+
     this.crearJugadores();
   }
 
   crearJugadores() {
     jugadorLink = new Link();
     jugadorGanon = new Ganon();
-
-    vidas[0] = 3;
-    vidas[1] = 3;
   }
 
   dibujar() {
@@ -25,9 +30,9 @@ class Juego {
 
       this.dibujarCombate();
 
-      if (vidas[1] <= 0) {
+      if (jugadorGanon.vidas <= 0) {
         this.pantalla.estado = "victoria";
-      } else if (vidas[0] <= 0) {
+      } else if (jugadorLink.vidas <= 0) {
         this.pantalla.estado = "derrota";
       }
     }
@@ -46,35 +51,32 @@ class Juego {
   dibujarCombate() {
     image(fondo, 0, 0, 800, 400);
 
-    vidas[0] = jugadorLink.vidas;
-    vidas[1] = jugadorGanon.vidas;
-
     image(vidaLink, 20, 5, 200, 60);
 
-    if (vidas[0] >= 1) {
-      image(corazonlink1, 55, 55, 50, 30);
+    if (jugadorLink.vidas >= 1) {
+      image(this.corazonesLink[0], 55, 55, 50, 30);
     }
 
-    if (vidas[0] >= 2) {
-      image(corazonlink2, 100, 55, 50, 30);
+    if (jugadorLink.vidas >= 2) {
+      image(this.corazonesLink[1], 100, 55, 50, 30);
     }
 
-    if (vidas[0] >= 3) {
-      image(corazonlink3, 145, 55, 50, 30);
+    if (jugadorLink.vidas >= 3) {
+      image(this.corazonesLink[2], 145, 55, 50, 30);
     }
 
     image(vidaGanon, 600, 5, 200, 60);
 
-    if (vidas[1] >= 1) {
-      image(corazonganon1, 625, 55, 50, 30);
+    if (jugadorGanon.vidas >= 1) {
+      image(this.corazonesGanon[0], 625, 55, 50, 30);
     }
 
-    if (vidas[1] >= 2) {
-      image(corazonganon2, 660, 55, 50, 30);
+    if (jugadorGanon.vidas >= 2) {
+      image(this.corazonesGanon[1], 660, 55, 50, 30);
     }
 
-    if (vidas[1] >= 3) {
-      image(corazonganon3, 695, 55, 50, 30);
+    if (jugadorGanon.vidas >= 3) {
+      image(this.corazonesGanon[2], 695, 55, 50, 30);
     }
 
     jugadorLink.dibujar();

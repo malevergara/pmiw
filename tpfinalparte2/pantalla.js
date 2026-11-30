@@ -1,3 +1,5 @@
+let pantallaInicio;
+
 class Pantalla {
   constructor() {
     this.estado = "inicio";
@@ -19,7 +21,7 @@ class Pantalla {
     textSize(22);
     text("¡Link salvó Hyrule!", 400, 205);
 
-    this.dibujarBoton();
+    this.botones();
   }
 
   dibujarDerrota() {
@@ -34,10 +36,10 @@ class Pantalla {
     textSize(22);
     text("Ganon conquistó Hyrule", 400, 205);
 
-    this.dibujarBoton();
+    this.botones();
   }
 
-  dibujarBoton() {
+  botones() {
     fill(0);
     rect(300, 290, 200, 50);
 
